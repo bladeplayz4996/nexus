@@ -1,0 +1,47 @@
+{
+  "name": "nexus-discord-bot",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n bot,api,web -c magenta,cyan,green \"npm:dev:bot\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:bot": "node --watch bot/index.js",
+    "dev:api": "node --watch dashboard/api/server.js",
+    "dev:web": "vite --config dashboard/interface/vite.config.js --host 0.0.0.0",
+    "start:bot": "node bot/index.js",
+    "start:api": "node dashboard/api/server.js",
+    "build:web": "vite build --config dashboard/interface/vite.config.js",
+    "deploy:commands": "node bot/deploy-commands.js",
+    "db:migrate": "node database/migrate.js",
+    "build": "npm run build:web",
+    "start": "node scripts/start-production.js"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.5.1",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.5",
+    "discord-api-types": "^0.37.120",
+    "discord.js": "^14.22.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.2",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.1.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "lucide-react": "^0.468.0"
+  }
+}

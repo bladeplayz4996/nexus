@@ -1,0 +1,5 @@
+import { pool } from '../../database/pool.js';
+export async function createCase({guildId,targetId,moderatorId,action,reason,durationSeconds=null}) { const {rows}=await pool.query('INSERT INTO moderation_cases(guild_id,target_id,moderator_id,action,reason,duration_seconds) VALUES($1,$2,$3,$4,$5,$6) RETURNING *',[guildId,targetId,moderatorId,action,reason||'No reason provided',durationSeconds]); return rows[0]; }
+export async function addWarning({guildId,userId,moderatorId,reason}) { const {rows}=await pool.query('INSERT INTO warnings(guild_id,user_id,moderator_id,reason) VALUES($1,$2,$3,$4) RETURNING *',[guildId,userId,moderatorId,reason]); return rows[0]; }
+export async function getWarnings(guildId,userId){return (await pool.query('SELECT * FROM warnings WHERE guild_id=$1 AND user_id=$2 ORDER BY created_at DESC LIMIT 25',[guildId,userId])).rows}
+export async function getCase(id,guildId){return (await pool.query('SELECT * FROM moderation_cases WHERE id=$1 AND guild_id=$2',[id,guildId])).rows[0]||null}

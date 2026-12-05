@@ -1,0 +1,2240 @@
+NEXUS BOT -- MASTER DEVELOPMENT PROMPT
+
+PART 01 — PROJECT OVERVIEW
+
+1. Project Introduction
+
+Project Name: Nexus Bot
+
+Description: Nexus is an all-in-one Discord utility bot inspired by the functionality, customization, dashboard experience, and engagement systems of established Discord bots.
+
+Nexus will combine the strongest feature concepts of:
+
+- Koya — Dashboard experience, customization, and general feature management.
+- Sapphire — Role connections and logging.
+- Dyno — Moderation, leveling, and tag systems.
+- Carl-bot — Triggers, automation, and reaction roles.
+- Dank Memer — Economy, entertainment, and interactive commands.
+- Maki — Engagement, economy, and community interaction.
+
+These bots will serve as functional and UX references. We will not copy their proprietary source code, branding, assets, or identity.
+
+2. Development Philosophy
+
+Our target is:
+
+- 40% established Discord utility-bot conventions.
+- 60% original Nexus identity, improvements, and implementation.
+
+Koya will be the primary reference for the dashboard experience and feature organization, while other bots will provide inspiration for their respective functionality.
+
+Important: The bot's name, branding, identity, and user-facing references must always use Nexus.
+
+3. Main Objectives
+
+Nexus must include:
+
+1. Complete Discord slash-command functionality.
+2. A responsive web dashboard for desktop and mobile.
+3. Discord OAuth2 account authentication.
+4. Automatic detection of servers where Nexus is installed.
+5. Server-specific configuration and permissions.
+6. Advanced moderation and security systems.
+7. Messaging and automation tools.
+8. Economy, shop, and leveling systems.
+9. Interactive mini-games and entertainment.
+10. Reusable global systems and a scalable architecture.
+
+The final objective is to build a complete, reliable, modular, and production-ready Discord utility bot.
+
+
+
+PART 02 — TECHNOLOGY STACK & CORE ARCHITECTURE
+
+1. Technology Stack
+
+Use the following technologies throughout development.
+
+- Bot Runtime: Node.js 22+
+- Programming Language: JavaScript (ES Modules)
+- Discord Framework: Discord.js v14
+- Dashboard Frontend: React.js
+- Dashboard Styling: CSS + Tailwind CSS
+- Dashboard Backend: Express.js
+- Primary Database: PostgreSQL
+- Secondary Database / Document Storage: MongoDB, only where justified
+- PostgreSQL Driver: node-postgres (pg)
+- Authentication: Discord OAuth2
+- API Architecture: REST API
+- Dashboard Preview: Live Discord Embed Renderer
+- Deployment: VPS / Docker
+- Package Manager: npm
+- Build Tool: Vite
+
+Important architecture note: PostgreSQL is the primary relational database. MongoDB is optional and must only be introduced when a specific feature genuinely benefits from document storage. Do not create conflicting database systems or duplicate sources of truth.
+
+2. Initial Project Structure
+
+NEXUS/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── README.md
+│
+├── bot/
+│   ├── index.js
+│   ├── global_addons/
+│   ├── commands/
+│   └── features/
+│
+├── dashboard/
+│   ├── api/
+│   └── interface/
+│       ├── layout/
+│       ├── shared/
+│       └── pages/
+│
+└── data/
+├── schemas/
+├── templates/
+└── assets/
+
+This is the initial skeleton. Create directories and files when their respective development steps begin. Do not create unnecessary empty files.
+
+3. Root Configuration
+
+The root directory must contain:
+
+- package.json — Dependencies and project scripts.
+- .env — Private environment configuration.
+- .env.example — Environment variable documentation.
+- .gitignore — Files excluded from version control.
+- README.md — Installation and development documentation.
+
+Never expose Discord tokens, OAuth secrets, database credentials, or API keys in frontend code or public repositories.
+
+
+
+PART 03 — GLOBAL FEATURES & ADD-ONS
+
+These systems must be reusable across the entire Nexus bot and dashboard.
+
+1. Global Plain Message Builder
+
+Create a reusable plain-text message editor supporting:
+
+- Normal text messages.
+- Discord Markdown.
+- Dynamic variables.
+- User, role, and channel mentions.
+- Message validation.
+- Character-limit validation.
+- Message preview.
+
+2. Global Advanced Embed Builder
+
+Create one reusable embed builder for every Nexus feature.
+
+It must support:
+
+- Custom embed color with HEX input and color picker.
+- Author name, icon, and URL.
+- Title and clickable title URL.
+- Description with Discord's supported character limits.
+- Footer text and footer icon.
+- Thumbnail and main image.
+- Multiple embed fields.
+- Inline field controls.
+- Timestamp.
+- Additional message content outside the embed.
+- Multiple embeds where Discord permits.
+- Markdown formatting.
+- Dynamic variable insertion.
+- Raw JSON import and export.
+- Save and load templates.
+
+Validate Discord API limits before sending messages. The description must follow Discord's actual 4,096-character limit rather than an arbitrary word limit.
+
+3. Smart Discord Mention Suggestions
+
+Whenever a user types @ or # inside a supported message editor:
+
+- Display available server members and roles for @.
+- Display available channels for #.
+- Allow selecting suggestions.
+- Insert the correct Discord mention syntax.
+- Support both plain-message and embed editors.
+
+4. Automatic Server Detection
+
+Nexus must automatically identify every Discord server where the bot has been added.
+
+The dashboard must display:
+
+- Server name.
+- Server icon.
+- Server ID.
+- Bot installation status.
+- User's server permissions.
+- Dashboard management availability.
+
+5. Discord Account Login
+
+Implement Discord OAuth2 authentication.
+
+After login:
+
+- Retrieve the authenticated user's Discord identity.
+- Retrieve their connected server list through authorized OAuth2 scopes.
+- Identify servers where Nexus is installed.
+- Check actual server permissions.
+- Display manageable servers.
+- Prevent unauthorized dashboard access.
+
+OAuth login alone must never grant server-management access.
+
+6. Permission-Based Access
+
+Only authorized administrators and managers should access protected dashboard features and commands.
+
+Support:
+
+- Server owner permissions.
+- Administrator permissions.
+- Configurable dashboard staff roles.
+- Configurable management roles.
+- Feature-specific permissions.
+- Command-specific permissions.
+- Channel and role restrictions.
+
+7. Global Configuration
+
+Every server must have independent settings.
+
+Shared global systems must support:
+
+- Configuration loading.
+- Configuration validation.
+- Configuration caching.
+- Safe database updates.
+- Feature enable/disable controls.
+- Error handling.
+- Permission checks.
+
+8. Global Add-on Files
+
+Create reusable files inside bot/global_addons/:
+
+- variable_parser.js
+- embed_renderer.js
+- permission_guard.js
+- cooldown_manager.js
+- error_logger.js
+
+Each file must have a clearly defined responsibility and reusable exports.
+
+Do not duplicate the same logic inside individual command files.
+
+
+PART 04 — COMPLETE DASHBOARD FEATURE SPECIFICATION
+
+The Nexus dashboard must contain the following nine main sections.
+
+1. GENERAL
+
+Main
+
+- Server overview.
+- Quick configuration.
+- Server switcher.
+- Server listing.
+- Global variables reference.
+
+Settings
+
+- Bot prefix.
+- Language.
+- Timezone.
+- Dashboard access.
+- Staff/admin roles.
+- Slash command management.
+- Built-in command enable/disable.
+- Command cooldowns.
+- Channel overrides.
+- Role overrides.
+
+Custom Profile
+
+- Custom bot name where supported.
+- Custom bot avatar where supported.
+- Bot bio/profile information.
+- Status and activity configuration.
+
+Respect Discord's application and bot identity limitations. Do not promise server-specific bot usernames or avatars where Discord does not support them.
+
+Role Connections
+
+- Linked roles.
+- Metadata conditions.
+- Role connection configuration.
+
+2. MESSAGING
+
+Announcements
+
+- Join welcome messages.
+- Welcome DMs.
+- Welcome image cards.
+- Leave messages.
+- Ban announcements.
+- Server boost announcements.
+
+Message Builder
+
+- Rich embed builder.
+- Title.
+- Description.
+- Color.
+- Image.
+- Thumbnail.
+- Footer.
+- Author.
+- Fields.
+
+Templates
+
+- Saved messages.
+- Saved embed templates.
+- Template editing.
+- Template deletion.
+
+Actions
+
+- Automated message actions.
+- Event triggers.
+- Conditional responses.
+
+Auto Responders
+
+- Keyword triggers.
+- Automatic replies.
+- Variables: {trigger}, {response}, {keyword}.
+
+Auto Threads
+
+- Automatic thread creation.
+- Channel configuration.
+- Variables: {thread.name}.
+
+Sticky Messages
+
+- Persistent bottom-of-channel messages.
+- Message replacement and reposting.
+- Channel configuration.
+
+Ticketing
+
+- Ticket creation panels.
+- Support roles.
+- Ticket categories.
+- Transcript generation.
+- Ticket closing and reopening.
+- Variables: {ticket.id}, {ticket.number}, {ticket.opener}.
+
+Giveaways
+
+- Prize configuration.
+- Duration.
+- Winner count.
+- Entry requirements.
+- Giveaway management.
+- Variables: {prize}, {winners}, {ends_at}.
+
+Forms
+
+- Application builder.
+- Custom questions.
+- Submission channels.
+- Form responses.
+- Variables: {form.answer}, {user.id}.
+
+Server Calendar
+
+- Scheduled events.
+- Automatic announcements.
+- Reminders.
+- Variables: {event.title}, {event.time}.
+
+Tags
+
+- Reusable quick-response tags.
+- Tag permissions.
+- Variables: {tag.name}.
+
+3. COMMANDS
+
+Custom Commands
+
+- Trigger names.
+- Response payloads.
+- Cooldowns.
+- Channel restrictions.
+- Role restrictions.
+- Variables: {user.mention}, {args}.
+
+Slash Commands
+
+- Command permissions.
+- Channel overrides.
+- Role overrides.
+- Enable/disable controls.
+- Cooldown configuration.
+
+4. SERVER ENGAGEMENT
+
+Levels
+
+- XP system.
+- Level-up announcements.
+- Role rewards.
+- Variables: {level}, {xp}, {rank}.
+
+Server Leaderboard
+
+- XP leaderboard.
+- Ranking.
+- Member statistics.
+
+Stats
+
+- Server activity.
+- Member statistics.
+- Engagement statistics.
+
+Temporary Voice
+
+- Join-to-create voice channels.
+- Temporary channel ownership.
+- Channel cleanup.
+- Variables: {vc.name}.
+
+Statistics Channels
+
+- Live member counters.
+- Boost counters.
+- Online counters.
+- Variables: {stat.value}, {member.count}.
+
+Starboard
+
+- Reaction emoji.
+- Star threshold.
+- Starboard channel.
+- Variables: {stars}, {message.link}.
+
+Birthdays
+
+- Birthday wishes.
+- Birthday roles.
+- Birthday configuration.
+- Variables: {birthday.user}.
+
+Voice Text Linking
+
+- Automatically link text channels to voice-channel sessions.
+
+5. ROLES
+
+Auto Roles
+
+- Join roles.
+- Delayed assignment.
+- Assignment rules.
+- Variables: {user.mention}, {role.name}.
+
+Reaction Roles
+
+- Emoji roles.
+- Button roles.
+- Dropdown roles.
+- Single-selection mode.
+- Multi-selection mode.
+- Variables: {user.mention}, {role.mention}.
+
+Temporary Roles
+
+- Timed roles.
+- Automatic expiry.
+- Variables: {role.duration}.
+
+Persistent Roles
+
+- Restore configured roles when members rejoin.
+
+Tag Role
+
+- Server tag role assignment.
+- Variables: {tag}.
+
+Factions
+
+- Faction setup.
+- Team roles.
+- Variables: {faction.name}.
+
+6. MODERATION
+
+Auto Nicks
+
+- Nickname sanitizer.
+- Forced nickname formatting.
+- Variables: {user.nick}.
+
+Anti-Nuke & Quarantine
+
+- Monitor sensitive administrative actions.
+- Monitor channel creation/deletion.
+- Monitor role creation/deletion.
+- Monitor bans and kicks.
+- Monitor webhook changes.
+- Monitor bot additions.
+- Monitor dangerous permission changes.
+- Monitor server name and vanity URL changes.
+- Configurable action limits.
+- Quarantine suspicious accounts.
+- Quarantine monitoring and protection.
+- Advanced configuration.
+
+Smart Backups & Restore
+
+- Manual server snapshots.
+- Scheduled snapshots.
+- Server settings backups.
+- Role backups.
+- Channel backups.
+- Emoji and sticker backups.
+- Ban-list snapshots where supported.
+- Restore and recovery workflows.
+- Automatic recovery suggestions.
+- Snapshot retention settings.
+
+Anti-Raid, Join Gate & Lockdowns
+
+- Default-avatar checks.
+- Account-age checks.
+- Suspicious account detection.
+- Invite-like username filters.
+- Username wildcard filters.
+- Unauthorized bot addition protection.
+- Join-raid detection.
+- Configurable timeout, kick, ban, or quarantine actions.
+- Channel lockdowns.
+- Role lockdowns.
+- Join lockdowns.
+- Invite lockdowns.
+- Server lockdowns.
+- Ping-raid lockdowns.
+- Panic Mode.
+- Heat Panic Mode.
+
+Verification System
+
+- Verify all new members or suspicious members.
+- Captcha verification.
+- Discord-side verification.
+- Web verification.
+- Instant verification.
+- Verified role assignment.
+- Role protection.
+- Custom verification flows.
+
+Heat Automod & Content Filters
+
+- Configurable heat-scoring system.
+- Character-count checks.
+- Newline and wall-of-text detection.
+- Inactivity and repetition factors.
+- Mention spam detection.
+- Emoji spam detection.
+- Zalgo detection.
+- Attachment, embed, and sticker rules.
+- Word blacklist.
+- Discord invite filtering.
+- NSFW link filtering.
+- Phishing and scam link detection.
+- Malicious link filtering.
+- Link-shortener inspection.
+- Advanced automod configuration.
+
+Permits, Rescue Key & Appeals
+
+- Custom permission levels.
+- Trusted-user whitelists.
+- Trusted-role whitelists.
+- Channel exemptions.
+- Action exemptions.
+- Authorized recovery controls.
+- Bulk purge up to Discord's applicable API limits.
+- User, bot, webhook, word, before, and after filters.
+- Member reports.
+- Appeals support.
+
+Honeypot
+
+- Honeypot trap channel.
+- Configurable punishment.
+- Variables: {honeypot.channel}.
+
+Moderation
+
+- Ban.
+- Kick.
+- Mute/timeout.
+- Softban.
+- Autoban.
+- DM user.
+- Required reason.
+- Variables: {moderator.mention}, {moderator.tag}, {target.mention}, {reason}, {duration}.
+
+Warnings
+
+- Warning system.
+- Warning thresholds.
+- Escalation rules.
+- Variables: {warns.count}.
+
+Moderation Cases
+
+- Case history.
+- Case lookup.
+- Moderation log channel.
+- Variables: {case.id}.
+
+Logs
+
+- Moderation logs.
+- Message delete/edit logs.
+- Bulk-delete logs.
+- Join/leave logs.
+- Role logs.
+- Channel logs.
+- Voice logs.
+- Variables: {author.tag}, {before.content}, {after.content}, {count}.
+
+Auto Delete & Auto Purge
+
+- Automatic deletion rules.
+- Scheduled purging.
+- Bulk purge configuration.
+
+Slowmode
+
+- Configurable channel slowmode.
+- Variables: {slowmode.delay}.
+
+7. SOCIAL FEEDS
+
+- YouTube notifications.
+- Twitch notifications.
+
+8. UTILITIES
+
+- LoveCalc.
+- Miscellaneous utilities.
+- Audit logs.
+- Detailed server audit history.
+
+9. ECONOMY ENGINE
+
+Master Settings & Currency
+
+- Enable/disable economy.
+- Currency name.
+- Currency symbol or emoji.
+- Starting wallet.
+- Starting bank balance.
+- Bank capacity.
+- Storage rules.
+- Variables: {wallet}, {bank}, {currency}, {user.mention}.
+
+Earning, Risk & Cooldowns
+
+- Work payouts.
+- Crime payouts.
+- Robbery payouts.
+- Success/failure rates.
+- Fine configuration.
+- Cooldown configuration.
+- Variables: {amount}, {cooldown}, {reason}, {fine}.
+
+Shop & Role Picker Builder
+
+- Add/edit shop items.
+- Item name.
+- Price.
+- Stock.
+- Description.
+- Image.
+- Role picker setup.
+- Selectable roles.
+- Single/multiple role selection.
+- Role removal and retention rules.
+- Custom items.
+- Inventory perks.
+- Variables: {item.name}, {item.price}, {role.name}, {stock}.
+
+Member Economy & Logs
+
+- View member wallets.
+- View bank balances.
+- Add/remove/reset coins.
+- Inventory viewer.
+- Transaction history.
+- Economy audit logs.
+
+
+
+PART 05 — DASHBOARD INTERFACE & NAVIGATION
+
+1. Overall Design Direction
+
+Build an original Nexus dashboard inspired primarily by Koya's dashboard layout and usability, with useful design conventions from Sapphire, Dyno, and Maki.
+
+Theme
+
+- Primary theme: Dark.
+- Primary accent: Nexus Purple/Violet.
+- Secondary accent: Blue.
+- Sidebar: Collapsible.
+- Cards: Modern rounded cards.
+- Inputs: Consistent reusable form components.
+- Preview: Discord-style live embed preview.
+- Navigation: Organized feature categories and submenus.
+
+Do not copy another bot's exact branding, assets, or proprietary interface.
+
+2. Top Bar & Server Context Header
+
+Include:
+
+- Active server switcher dropdown.
+- Server selection and switching.
+- Responsive sidebar toggle.
+- Save/Discard Changes bar.
+- User profile menu.
+- Account information.
+- Documentation and support links.
+- Quick navigation to server listing.
+
+Display unsaved changes clearly.
+
+3. Left Sidebar
+
+Organize navigation into nine main sections:
+
+1. General
+   
+   - Main
+   - Settings
+   - Custom Profile
+   - Role Connections
+
+2. Messaging
+   
+   - Announcements
+     - Join
+     - Leave
+     - Ban
+     - Boost
+   - Message Builder
+   - Templates
+   - Actions
+   - Auto Responders
+   - Auto Threads
+   - Sticky Messages
+   - Ticketing
+   - Giveaways
+   - Forms
+   - Server Calendar
+   - Tags
+
+3. Commands
+   
+   - Custom Commands
+   - Slash Commands
+
+4. Server Engagement
+   
+   - Levels
+   - Server Leaderboard
+   - Stats
+   - Temporary Voice
+   - Statistics Channels
+   - Starboard
+   - Birthdays
+   - Voice Text Linking
+
+5. Roles
+   
+   - Auto Roles
+   - Reaction Roles
+   - Temporary Roles
+   - Persistent Roles
+   - Tag Role
+   - Factions
+
+6. Moderation
+   
+   - Auto Nicks
+   - Anti-Nuke & Quarantine
+   - Smart Backups & Restore
+   - Anti-Raid & Lockdowns
+   - Verification System
+   - Heat Automod & Filters
+   - Permits, Rescue Key & Appeals
+   - Honeypot
+   - Moderation
+   - Warnings
+   - Moderation Cases
+   - Logs
+   - Auto Delete & Auto Purge
+   - Slowmode
+
+7. Social Feeds
+   
+   - YouTube
+   - Twitch
+
+8. Utilities
+   
+   - LoveCalc
+   - Misc
+   - Audit Logs
+
+9. Economy Engine
+   
+   - Master Settings & Currency
+   - Earning, Risk & Cooldowns
+   - Shop & Role Picker Builder
+   - Member Economy & Logs
+
+4. Main Content Workspace
+
+Every feature page must contain:
+
+Header & Status Controls
+
+- Selected section and submenu title.
+- Short feature description.
+- Feature status indicator.
+- New/Beta status where applicable.
+- Enable/disable toggle.
+
+Input & Selection Controls
+
+- Channel dropdowns.
+- Role dropdowns.
+- Permission selectors.
+- Toggle switches.
+- Number inputs.
+- Text inputs.
+- Sliders.
+- Time and cooldown pickers.
+- Clickable variable chips.
+
+Builders, Cards & Modals
+
+- Rich message builder.
+- Embed builder.
+- Live Discord preview.
+- Shop item cards.
+- Role picker cards.
+- Rule cards.
+- Feed cards.
+- Command cards.
+- Edit, enable/disable, and delete controls.
+- Add-item modals.
+- Side drawers.
+- Template selection modals.
+
+Tables & Activity Views
+
+- Moderation cases.
+- Leaderboards.
+- Member balances.
+- Audit logs.
+- Economy transactions.
+- Activity history.
+
+5. Responsive Design
+
+Desktop
+
+- Persistent sidebar.
+- Server switcher in topbar.
+- Large configuration workspace.
+- Multi-column layouts where appropriate.
+- Live previews and tables.
+
+Mobile
+
+- Collapsible navigation drawer.
+- Compact server switcher.
+- Full-width configuration cards.
+- Mobile-friendly forms.
+- Responsive modals.
+- Touch-friendly buttons and controls.
+- Horizontally scrollable tables where necessary.
+
+6. Dashboard Functionality
+
+The dashboard must be functional, not merely a visual mockup.
+
+Every setting must:
+
+- Have a meaningful description.
+- Have an appropriate input control.
+- Display its current saved value.
+- Validate user input.
+- Support saving and discarding changes.
+- Update the correct server configuration.
+- Reflect changes in the bot after successful saving.
+
+Where useful, add tooltips and explanations for advanced options.
+
+
+
+PART 06 — NEXUS IN-APP COMMAND SYSTEM
+
+All commands must use Discord slash commands wherever possible. Prefix commands may be supported as an optional compatibility system.
+
+Commands must have correct permissions, argument validation, cooldowns, error handling, and response formatting.
+
+1. Moderation Commands
+
+Punishment Commands
+
+- /ban <user> [reason] — Permanently ban a member.
+- /unban <user_id> — Unban a user.
+- /softban <user> [reason] — Ban and unban a member with message deletion where supported.
+- /kick <user> [reason] — Remove a member.
+- /timeout <user> <duration> [reason] — Apply a temporary timeout.
+- /unmute <user> — Remove a timeout.
+
+Warning & Case Management
+
+- /warn <user> <reason> — Issue a warning.
+- /warnings <user> — View warning history.
+- /clearwarns <user> — Clear warnings.
+- /case <case_id> — View moderation case details.
+
+Channel Control
+
+- /purge <count> — Bulk-delete eligible messages within Discord's limits.
+- /slowmode <seconds> — Configure slowmode.
+- /lock — Lock the current channel.
+- /unlock — Unlock the current channel.
+
+2. Economy & Shop Commands
+
+Balance & Banking
+
+- /balance or /bal — View wallet and bank balances.
+- /deposit <amount/all> — Deposit coins into the bank.
+- /withdraw <amount/all> — Withdraw coins.
+
+Earning & Risk
+
+- /work — Earn coins with a cooldown.
+- /daily — Claim daily rewards.
+- /crime — Attempt a high-risk economy activity.
+- /hunt — Play a fictional animal-themed collection activity and earn rewards.
+- /fish catch — Catch virtual fish and earn coins.
+- /rob <user> — Attempt to steal virtual wallet coins under configured rules.
+- /give <user> <amount> — Transfer coins.
+- /slots — Play a virtual slot mini-game.
+- /flip — Play a virtual coin-flip game.
+- /bet — Play a configurable virtual betting mini-game.
+
+All economy games must use virtual currency, server-defined rules, and safe transaction handling.
+
+Shop & Role Purchase
+
+- /shop — Display available shop items.
+- /buy <item> — Purchase an item.
+- /inventory — View purchased items and roles.
+- /use <item> — Activate an inventory item.
+
+Role picker items must use buttons or dropdowns.
+
+Leaderboard & Administration
+
+- /richlist or /baltop — Display wealth rankings.
+- /credit <user> <amount> — Admin command to add currency.
+- /debit <user> <amount> — Admin command to remove currency.
+
+3. Mini-Games
+
+- /tictactoe @user — Interactive Tic-Tac-Toe.
+- /rps — Rock, Paper, Scissors against the bot or another member.
+- /connect4 — Connect Four.
+- /wordguess — Word guessing game.
+- /trivia — Trivia questions.
+- /8ball — Random response generator.
+- /td — Additional lightweight chat game.
+
+Games must have proper interaction handling, turn validation, timeout handling, and multiplayer session management.
+
+4. Animal Pictures & Fun Media
+
+- /dog
+- /cat
+- /fox
+- /panda
+- /bird
+- Additional animal commands.
+- /meme
+- /joke
+- /roast
+- /compliment
+- /avatar
+- /banner
+- /wanted
+
+Animal commands should use reliable image APIs or properly configured image sources.
+
+Fun responses must remain appropriate for general Discord communities.
+
+5. Random Color & Coloring
+
+- /color — Generate random HEX/RGB colors with a preview.
+- /colorrole — Assign a custom or random color role, subject to permissions.
+- /colorgrid — Display an interactive emoji-based color palette.
+
+6. Communication & Utility Commands
+
+- /afk [reason] — Set AFK status and notify users who mention the member.
+- /ping — Display bot latency.
+- /roll — Roll a random number.
+- /coinflip — Flip a virtual coin.
+- /pickteam — Divide members into teams.
+- /userinfo — View member information.
+- /serverinfo — View server information.
+
+7. Leveling & XP Commands
+
+Member Commands
+
+- /rank [user] — View rank, XP, and level.
+- /level [user] — View current level.
+- /levels — Display XP leaderboard.
+- /leaderboard — Display member rankings.
+- /rankcard — Customize rank card appearance.
+
+Admin Commands
+
+- /addxp <user> <amount>
+- /removexp <user> <amount>
+- /setlevel <user> <level>
+- /resetxp <user|all>
+
+Administrative commands must have appropriate permission checks and audit logging.
+
+8. Standard Member Utility Commands
+
+- /userinfo [user] — Roles, join date, and member details.
+- /serverinfo — Server information, member count, and boosts.
+- /avatar [user] — Display high-resolution avatar.
+- /banner [user] — Display profile banner where available.
+- /roleinfo <role> — Role ID, color, and permissions.
+- /afk [reason] — Manage AFK status.
+- /ping — Display latency.
+- /help [command] — Display command documentation.
+
+9. Command Architecture
+
+Keep command files thin.
+
+Each command should:
+
+1. Receive the interaction.
+2. Validate arguments.
+3. Call the relevant feature logic.
+4. Send the appropriate response.
+
+Core logic must remain in bot/features/ and shared utilities must remain in bot/global_addons/.
+
+
+
+PART 07 — GLOBAL DYNAMIC VARIABLES SYSTEM
+
+Create one centralized variable parser used throughout Nexus.
+
+Variables must work in supported message builders, embeds, welcome messages, announcements, auto responders, tickets, giveaways, forms, commands, moderation logs, economy responses, and other applicable modules.
+
+1. User & Member Variables
+
+- {user.mention} — Member mention.
+- {user.username} — Username.
+- {user.tag} — Discord user display/handle.
+- {user.id} — Unique Discord user ID.
+- {user.avatar} — Avatar URL.
+- {user.nick} — Current server nickname.
+- {user1} — First selected user.
+- {user2} — Second selected user.
+- {percent} — Percentage value.
+
+2. Server & Channel Variables
+
+- {server.name} — Server name.
+- {server.id} — Server ID.
+- {server.memberCount} — Total member count.
+- {member.count} — Total member count.
+- {server.onlineCount} — Online member count when available.
+- {server.boosts} — Server boost count.
+- {channel.mention} — Channel mention.
+- {channel.name} — Channel name.
+- {vc.name} — Voice channel name.
+
+3. Role & Faction Variables
+
+- {role.name} — Role name.
+- {role.mention} — Role mention.
+- {role.duration} — Temporary role duration.
+- {faction.name} — Faction/team name.
+- {color.role} — Color role name or value.
+
+4. Bot, Command & Message Variables
+
+- {bot.name} — Bot name.
+- {bot.ping} — Bot latency.
+- {prefix} — Server prefix.
+- {command.name} — Triggered command name.
+- {args} — Command arguments.
+- {trigger} — Auto-responder trigger.
+- {keyword} — Matched keyword.
+- {response} — Auto-response content.
+- {tag.name} — Tag name.
+- {thread.name} — Thread name.
+- {embed.title} — Embed title.
+- {message.content} — Message content.
+- {before.content} — Previous message content.
+- {after.content} — Updated message content.
+- {author.tag} — Message author's tag.
+- {message.link} — Original message link.
+- {count} — Affected item count.
+
+5. Moderation & Security Variables
+
+- {case.id} — Moderation case ID.
+- {moderator.mention} — Moderator mention.
+- {moderator.tag} — Moderator tag.
+- {target.mention} — Target member mention.
+- {reason} — Action reason.
+- {duration} — Punishment duration.
+- {warns.count} — Warning count.
+- {violation.type} — Violation category.
+- {honeypot.channel} — Honeypot channel.
+- {slowmode.delay} — Slowmode delay.
+
+6. Economy & Leveling Variables
+
+- {wallet} — Wallet balance.
+- {bank} — Bank balance.
+- {currency} — Currency name or symbol.
+- {amount} — Transaction amount.
+- {fine} — Failure penalty.
+- {cooldown} — Remaining cooldown.
+- {level} — Current level.
+- {xp} — Current XP.
+- {rank} — Leaderboard rank.
+- {points} — Server points.
+- {stars} — Starboard reaction count.
+- {item.name} — Shop item name.
+- {item.price} — Shop item price.
+- {stock} — Remaining stock.
+
+7. Events, Tickets, Giveaways & Forms
+
+- {ticket.id} — Ticket ID.
+- {ticket.number} — Ticket number.
+- {ticket.opener} — Ticket creator.
+- {prize} — Giveaway prize.
+- {winners} — Giveaway winners or winner count.
+- {ends_at} — End time.
+- {form.answer} — Form answer.
+- {event.title} — Event title.
+- {event.time} — Event time.
+- {birthday.user} — Birthday member.
+- {game.winner} — Mini-game winner.
+- {stat.value} — Statistics channel value.
+
+8. Social Feed Variables
+
+- {platform} — Platform name, such as YouTube, Twitch, Kick, Reddit, TikTok, Bluesky, or RSS.
+- {creator.name} — Creator/channel name.
+- {title} — Video, stream, post, or release title.
+- {url} — Direct URL.
+- {artist.name} — Artist or release name.
+
+9. Variable Parser Requirements
+
+The parser must:
+
+- Support all registered variables.
+- Resolve variables using the correct event context.
+- Support variables in messages and embeds.
+- Handle unavailable values gracefully.
+- Prevent undefined values from appearing as raw output.
+- Validate variable availability for each feature.
+- Prevent unauthorized data exposure.
+- Support adding future variables without rewriting existing modules.
+
+Use a centralized variable registry and context-aware resolution system.
+
+Do not assume every variable is available in every event. Provide feature-specific variable documentation.
+
+
+
+PART 08 — NEXUS ADVANCED MESSAGE & EMBED BUILDER
+
+Build a reusable, advanced message and embed editor that can be accessed by all applicable Nexus modules.
+
+1. Message & Header Blocks
+
+Message Content
+
+- Normal text above or alongside embeds.
+- Discord Markdown.
+- Dynamic variables.
+- User, role, and channel mentions.
+
+Author
+
+- Author name.
+- Author URL.
+- Author icon URL.
+
+Title
+
+- Title text.
+- Optional clickable title URL.
+
+Accent Color
+
+- HEX color input.
+- Visual color picker.
+- Preset colors.
+- Custom color selection.
+
+2. Body & Structured Data
+
+Description
+
+- Rich text editor.
+- Markdown support.
+- Dynamic variables.
+- Discord character-limit validation.
+
+Fields
+
+Each field must support:
+
+- Field name.
+- Field value.
+- Inline toggle.
+- Add/remove controls.
+- Reordering controls.
+- Field validation.
+
+Support multiple fields within Discord's embed limits.
+
+3. Media & Footer Blocks
+
+Thumbnail
+
+- Small top-right image.
+- Custom image URL.
+- Dynamic image URL, such as {user.avatar}.
+
+Main Image
+
+- Large embed image.
+- Custom image URL.
+- Image preview.
+
+Footer
+
+- Footer text.
+- Footer icon URL.
+- Timestamp toggle.
+
+4. Builder Interface
+
+Include:
+
+- Live Discord-style embed preview.
+- Variable insertion chips.
+- Multi-embed tabs.
+- Template save/load.
+- Duplicate embed.
+- Delete embed.
+- Reset editor.
+- Raw JSON import.
+- Raw JSON export.
+- Input validation.
+- Error messages.
+
+5. Editor Behavior
+
+The editor must update the preview immediately when fields change.
+
+Separate plain-message editing from embed editing while allowing both to be combined when supported.
+
+Provide reusable builder components so messaging, announcements, tickets, giveaways, moderation logs, and custom commands use the same rendering system.
+
+6. Discord API Compatibility
+
+Respect Discord's actual message and embed limits.
+
+Validate:
+
+- Content length.
+- Embed title length.
+- Description length.
+- Field name/value lengths.
+- Total embed text length.
+- Number of fields.
+- Number of embeds.
+- Image URL validity.
+
+Ensure the renderer generates valid Discord API payloads.
+
+The preview must closely represent the actual Discord message appearance.
+
+
+
+PART 09 — NEXUS COMPLETE FOLDER STRUCTURE & FILE DICTIONARY
+
+Maintain the requested architecture and add files as each development step requires them.
+
+NEXUS/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── README.md
+│
+├── bot/
+│   ├── index.js
+│   │
+│   ├── global_addons/
+│   │   ├── variable_parser.js
+│   │   ├── embed_renderer.js
+│   │   ├── permission_guard.js
+│   │   ├── cooldown_manager.js
+│   │   └── error_logger.js
+│   │
+│   ├── commands/
+│   │   ├── moderation_cmds.js
+│   │   ├── economy_cmds.js
+│   │   ├── shop_cmds.js
+│   │   ├── leveling_cmds.js
+│   │   ├── games_cmds.js
+│   │   ├── fun_color_cmds.js
+│   │   └── utility_cmds.js
+│   │
+│   └── features/
+│       ├── security_nuke_feature.js
+│       ├── raid_verify_feature.js
+│       ├── automod_logs_feature.js
+│       ├── messaging_events_feature.js
+│       ├── roles_engagement_feature.js
+│       ├── economy_shop_feature.js
+│       └── social_feeds_feature.js
+│
+├── dashboard/
+│   ├── api/
+│   │   ├── server.js
+│   │   ├── auth_routes.js
+│   │   ├── guild_routes.js
+│   │   └── economy_routes.js
+│   │
+│   └── interface/
+│       ├── index.html
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── layout/
+│       │   ├── topbar_ui.jsx
+│       │   └── sidebar_nav_ui.jsx
+│       │
+│       ├── shared/
+│       │   ├── embed_builder_ui.jsx
+│       │   ├── role_picker_ui.jsx
+│       │   └── data_table_ui.jsx
+│       │
+│       └── pages/
+│           ├── general_ui.jsx
+│           ├── messaging_ui.jsx
+│           ├── commands_ui.jsx
+│           ├── engagement_ui.jsx
+│           ├── roles_ui.jsx
+│           ├── moderation_ui.jsx
+│           ├── social_feeds_ui.jsx
+│           ├── utilities_ui.jsx
+│           └── economy_engine_ui.jsx
+│
+├── data/
+│   ├── schemas/
+│   ├── templates/
+│   └── assets/
+
+1. Bot Core
+
+bot/index.js
+
+Responsible for:
+
+- Initializing the Discord client.
+- Loading commands.
+- Loading feature modules.
+- Registering event listeners.
+- Initializing database connections.
+- Starting the bot runtime.
+
+2. Global Add-ons
+
+variable_parser.js
+
+Centralized dynamic variable registration and resolution.
+
+embed_renderer.js
+
+Reusable Discord message and embed payload generation.
+
+permission_guard.js
+
+Centralized permission, role, channel, and command validation.
+
+cooldown_manager.js
+
+Shared cooldown and rate-limit management.
+
+error_logger.js
+
+Unified error reporting, application logging, and audit dispatch.
+
+3. Command Files
+
+moderation_cmds.js
+
+Ban, unban, softban, kick, timeout, warnings, purge, lock, and moderation commands.
+
+economy_cmds.js
+
+Balance, banking, work, crime, robbery, transfers, and leaderboard commands.
+
+shop_cmds.js
+
+Shop, purchases, inventory, and role picker interactions.
+
+leveling_cmds.js
+
+Rank, leaderboard, XP, and administrative leveling commands.
+
+games_cmds.js
+
+Tic-Tac-Toe, RPS, Connect Four, word guessing, trivia, and other games.
+
+fun_color_cmds.js
+
+Animal pictures, memes, jokes, fun commands, random colors, and color roles.
+
+utility_cmds.js
+
+Server information, user information, avatars, AFK, ping, teams, and help.
+
+4. Feature Files
+
+security_nuke_feature.js
+
+Anti-nuke, quarantine, security monitoring, backups, and restoration logic.
+
+raid_verify_feature.js
+
+Join gates, anti-raid detection, verification, and lockdown logic.
+
+automod_logs_feature.js
+
+Heat automod, content filters, warnings, moderation cases, and event logs.
+
+messaging_events_feature.js
+
+Welcome messages, announcements, auto responders, tickets, giveaways, and messaging automation.
+
+roles_engagement_feature.js
+
+Auto roles, reaction roles, temporary roles, persistent roles, XP, starboard, temporary voice, and engagement systems.
+
+economy_shop_feature.js
+
+Wallets, banking, earning logic, transactions, shop inventory, purchases, and role rewards.
+
+social_feeds_feature.js
+
+YouTube, Twitch, and additional creator-platform notification systems.
+
+5. Dashboard API
+
+server.js
+
+Express application initialization, middleware, routes, and server startup.
+
+auth_routes.js
+
+Discord OAuth2 login, callbacks, session management, and authentication.
+
+guild_routes.js
+
+Guild listing, server access validation, configuration retrieval, and configuration updates.
+
+economy_routes.js
+
+Economy settings, shop management, role pickers, balances, and transaction APIs.
+
+6. Dashboard Interface
+
+layout/
+
+- topbar_ui.jsx — Server switcher, save/discard controls, and profile menu.
+- sidebar_nav_ui.jsx — Main navigation and submenu management.
+
+shared/
+
+- embed_builder_ui.jsx — Reusable embed editor and preview.
+- role_picker_ui.jsx — Role selection and picker configuration.
+- data_table_ui.jsx — Reusable tables for logs, cases, balances, and leaderboards.
+
+pages/
+
+- general_ui.jsx — General settings and server profile.
+- messaging_ui.jsx — Announcements and messaging features.
+- commands_ui.jsx — Custom commands and slash command settings.
+- engagement_ui.jsx — Levels, statistics, and engagement.
+- roles_ui.jsx — Role management.
+- moderation_ui.jsx — Moderation and security.
+- social_feeds_ui.jsx — Social notifications.
+- utilities_ui.jsx — Utility features and audit logs.
+- economy_engine_ui.jsx — Economy settings, shop, and member balances.
+
+7. Data Directory
+
+schemas/
+
+Store database schemas, validation definitions, and data models for:
+
+- Guild configurations.
+- User profiles.
+- Wallets and banks.
+- Shop items.
+- Inventory.
+- Moderation cases.
+- Warnings.
+- Backups.
+- Tickets.
+- Giveaways.
+- XP and leveling.
+- Custom commands.
+- Templates.
+
+templates/
+
+Store reusable default configurations:
+
+- Welcome messages.
+- Announcement embeds.
+- Moderation messages.
+- Work/crime responses.
+- Giveaway templates.
+- Verification presets.
+- Economy presets.
+
+assets/
+
+Store:
+
+- Static images.
+- Badges.
+- Icons.
+- Color swatches.
+- Rank card resources.
+
+8. File Creation Rules
+
+- Create complete working files, not empty placeholders.
+- Keep command handlers thin.
+- Put core logic inside feature modules.
+- Put shared logic inside global_addons.
+- Keep schemas consistent.
+- Use reusable components.
+- Avoid unnecessary duplicate files.
+- Update the folder structure whenever new required files are introduced.
+- Maintain a file dictionary explaining each file's responsibility.
+
+
+
+PART 10 — NEXUS ARCHITECTURE RULES & DEVELOPMENT STANDARDS
+
+These rules must be followed throughout the entire development process.
+
+1. Modular Architecture
+
+- Keep command files thin.
+- Store business logic inside feature files.
+- Store reusable functionality inside global_addons.
+- Use reusable dashboard components.
+- Avoid duplicate logic.
+- Maintain clear separation between bot, API, database, and frontend.
+
+2. Database Architecture
+
+Every Discord server must have independent configuration.
+
+Implement:
+
+- Server-specific settings.
+- Server-specific feature configurations.
+- User-specific economy data.
+- Server-specific XP data.
+- Moderation history.
+- Transaction history.
+- Templates and saved messages.
+- Security and backup records.
+
+Use PostgreSQL as the primary database.
+
+Use proper relational constraints, indexes, migrations, and transactions.
+
+3. Global Variable System
+
+- Use one centralized variable parser.
+- Register variables in a consistent format.
+- Support feature-specific variable contexts.
+- Validate missing or unavailable values.
+- Maintain documentation for every variable.
+
+4. Global Message System
+
+- Use one reusable embed renderer.
+- Use one reusable message validation system.
+- Keep plain-message and embed editing separate where appropriate.
+- Reuse message builders across all applicable features.
+- Ensure generated payloads are Discord API compatible.
+
+5. Permission Architecture
+
+Centralize all permission checks.
+
+Before applying any protected action, validate:
+
+- User permissions.
+- Bot permissions.
+- Role hierarchy.
+- Channel restrictions.
+- Role restrictions.
+- Dashboard access.
+- Feature-specific permissions.
+- Command-specific overrides.
+
+Never trust frontend permission checks alone. Repeat authorization checks on the backend and in the bot where appropriate.
+
+6. Cooldown & Rate Limit Architecture
+
+Use shared cooldown management.
+
+Support:
+
+- Global cooldowns.
+- Per-user cooldowns.
+- Per-command cooldowns.
+- Per-server cooldowns.
+- Feature-specific cooldowns.
+- API rate-limit handling.
+
+Respect Discord's own rate limits.
+
+7. Economy Safety
+
+Economy operations must use safe, atomic database transactions.
+
+Before applying transactions, validate:
+
+- User balance.
+- Bank capacity.
+- Transfer amount.
+- Shop stock.
+- Item availability.
+- Purchase eligibility.
+- Cooldown.
+- Duplicate transaction prevention.
+
+Prevent negative balances, duplicate purchases, and inconsistent inventory.
+
+Record economy changes in an auditable transaction ledger.
+
+8. Dashboard Architecture
+
+- Use reusable React components.
+- Keep frontend and backend responsibilities separate.
+- Validate all configuration changes.
+- Support save/discard behavior.
+- Display loading and error states.
+- Handle API failures.
+- Keep server configurations isolated.
+- Synchronize dashboard settings with bot feature logic.
+
+9. Discord OAuth2 Authentication
+
+Implement:
+
+- Discord OAuth2 authorization.
+- Secure callback handling.
+- Server-side sessions.
+- Secure cookies.
+- CSRF protection.
+- Session expiration.
+- Logout.
+- Permission verification.
+- Server listing.
+- Bot installation detection.
+
+Only show servers that the authenticated user is authorized to manage.
+
+10. Configuration Management
+
+Every feature should have:
+
+- Enable/disable control wherever applicable.
+- Configuration schema.
+- Default settings.
+- Input validation.
+- Permission requirements.
+- Cooldown settings where relevant.
+- Error handling.
+- Documentation.
+- Safe database persistence.
+
+11. Security & Reliability
+
+- Never expose private tokens.
+- Validate API inputs.
+- Sanitize user-generated content where appropriate.
+- Protect sensitive routes.
+- Implement rate limiting.
+- Log important administrative actions.
+- Handle Discord API failures.
+- Prevent duplicate event processing.
+- Use appropriate database indexes.
+- Implement graceful shutdown.
+- Keep secrets in environment variables.
+
+12. Code Quality
+
+All generated code must:
+
+- Use JavaScript ES Modules.
+- Follow consistent naming conventions.
+- Use asynchronous error handling.
+- Include useful comments where necessary.
+- Avoid unnecessary dependencies.
+- Be modular and maintainable.
+- Be compatible with the selected technology versions.
+
+13. Feature Completion Standard
+
+A feature is not complete merely because its interface or command exists.
+
+A feature must include:
+
+1. Database/schema support where required.
+2. Core business logic.
+3. Permission validation.
+4. Input validation.
+5. Bot event or command integration.
+6. Dashboard integration where applicable.
+7. API integration where applicable.
+8. Error handling.
+9. Testing.
+10. Documentation.
+
+14. Important Development Rules
+
+1. Every server has independent configuration.
+2. Dashboard access depends on actual Discord server permissions.
+3. Nexus automatically identifies servers where it is installed.
+4. Dashboard changes must be validated before saving.
+5. Every applicable feature supports enable/disable controls.
+6. Commands must reuse feature logic.
+7. Dashboard settings must connect to real backend functionality.
+8. Do not create fake buttons or nonfunctional settings.
+9. Never silently skip requested functionality.
+10. Maintain consistency between database, bot, API, and dashboard.
+
+15. Discord API Limitations
+
+Use actual Discord API capabilities and permission requirements.
+
+If a requested feature is restricted by Discord:
+
+- Explain the limitation.
+- Implement the closest supported alternative.
+- Never pretend unsupported functionality works.
+- Document required bot intents and permissions.
+
+16. Development Quality
+
+Prioritize:
+
+- Reliability.
+- Security.
+- Performance.
+- Scalability.
+- Maintainability.
+- Responsive UI.
+- Low-latency event processing.
+- Efficient database queries.
+
+Do not sacrifice security or reliability simply to increase feature count.
+
+
+
+PART 11 — NEXUS BOT DEVELOPMENT ROADMAP
+
+We are officially beginning development of Nexus.
+
+Development must follow the sequence below.
+
+Work on one step at a time. Complete, test, and verify each step before moving to the next.
+
+Do not skip steps or generate the entire project in one response.
+
+STEP 01 — Project Foundation & Root Configuration
+
+Implement:
+
+- Project initialization.
+- Root folder structure.
+- package.json.
+- Environment configuration.
+- .gitignore.
+- README.md.
+- Dependency installation.
+- Initial development scripts.
+
+Completion requirement:
+The project must initialize successfully with the selected Node.js environment.
+
+STEP 02 — Bot Core, Discord Client & Event Loader
+
+Implement:
+
+- Discord.js client.
+- Bot startup.
+- Gateway intents.
+- Event loader.
+- Command loader.
+- Error handling.
+- Ready initialization.
+- Graceful shutdown.
+
+Completion requirement:
+Nexus must connect to Discord and initialize its core runtime successfully.
+
+STEP 03 — Database Architecture & Schemas
+
+Implement:
+
+- PostgreSQL connection.
+- Database initialization.
+- Migration system.
+- Guild configuration schema.
+- User schema.
+- Economy schema.
+- XP schema.
+- Moderation schema.
+- Shop schema.
+- Backup schema.
+- Other required data models.
+
+Completion requirement:
+Database connections, migrations, and CRUD operations must work correctly.
+
+STEP 04 — Global Add-ons & Variable Parser
+
+Implement:
+
+- Global variable registry.
+- Variable parser.
+- Context-aware resolution.
+- Permission guard.
+- Cooldown manager.
+- Error logger.
+- Shared helper functions.
+
+Completion requirement:
+All registered variables and shared helpers must work through reusable interfaces.
+
+STEP 05 — Global Message & Advanced Embed Builder
+
+Implement:
+
+- Plain-message editor.
+- Advanced embed renderer.
+- Embed validation.
+- HEX color picker.
+- Author and footer components.
+- Image and thumbnail support.
+- Embed fields.
+- Variable insertion.
+- Live Discord preview.
+- JSON import/export.
+- Template compatibility.
+
+Completion requirement:
+The same builder and renderer must be reusable across Nexus modules.
+
+STEP 06 — Messaging Modules & Automation
+
+Implement:
+
+- Welcome messages.
+- Leave messages.
+- Ban announcements.
+- Boost announcements.
+- Welcome DMs.
+- Image cards.
+- Message templates.
+- Auto responders.
+- Auto threads.
+- Sticky messages.
+- Tickets.
+- Giveaways.
+- Forms.
+- Server calendar.
+- Tags.
+- Automated actions.
+
+Completion requirement:
+Messaging modules must operate through real Discord events, interactions, and stored configurations.
+
+STEP 07 — Custom Commands & Command Manager
+
+Implement:
+
+- Custom command engine.
+- Trigger system.
+- Response payloads.
+- Command permissions.
+- Cooldowns.
+- Channel restrictions.
+- Role restrictions.
+- Slash command registration.
+- Built-in command manager.
+- Member and administrator command library.
+
+Completion requirement:
+Commands must be configurable and use shared feature logic.
+
+STEP 08 — Roles, Engagement, Fun Commands & Mini-Games
+
+Implement:
+
+- Auto roles.
+- Reaction roles.
+- Temporary roles.
+- Persistent roles.
+- Factions.
+- Tag roles.
+- XP and leveling.
+- Rank cards.
+- Leaderboards.
+- Starboard.
+- Birthdays.
+- Temporary voice.
+- Voice-text linking.
+- Animal commands.
+- Fun commands.
+- Color commands.
+- Mini-games.
+- Member interaction features.
+
+Completion requirement:
+Role and engagement systems must be functional and server-specific.
+
+STEP 09 — Moderation Engine & Advanced Automod
+
+Implement:
+
+- Ban, kick, timeout, and softban.
+- Warnings.
+- Moderation cases.
+- Moderation logs.
+- Auto moderation.
+- Spam detection.
+- Mention protection.
+- Invite filtering.
+- Phishing/scam link filtering.
+- Honeypot.
+- Slowmode.
+- Auto purge.
+- Moderation permissions.
+
+Completion requirement:
+Moderation actions must have permission validation, audit records, and safe failure handling.
+
+STEP 10 — Advanced Security, Backups & Recovery
+
+Implement:
+
+- Anti-nuke monitoring.
+- Quarantine.
+- Quarantine protection.
+- Anti-raid.
+- Join gate.
+- Verification.
+- Lockdowns.
+- Panic Mode.
+- Smart backups.
+- Scheduled snapshots.
+- Restore system.
+- Recovery controls.
+- Security audit logs.
+- Rescue key and permits.
+
+Completion requirement:
+Security systems must be tested against simulated events and documented Discord API limitations.
+
+STEP 11 — Advanced Economy Engine & Custom Shop
+
+Implement:
+
+- Wallet.
+- Bank.
+- Currency settings.
+- Work.
+- Daily rewards.
+- Crime.
+- Robbery.
+- Hunting.
+- Fishing.
+- Transfers.
+- Virtual mini-games.
+- Shop management.
+- Custom shop items.
+- Role picker.
+- Inventory.
+- Item activation.
+- Admin credit/debit.
+- Economy transaction logs.
+- Leaderboards.
+
+Completion requirement:
+All economy operations must use safe atomic transactions and prevent inconsistent balances.
+
+STEP 12 — Utilities & Social Feed Notifications
+
+Implement:
+
+- General utility commands.
+- Server information.
+- User information.
+- AFK.
+- Avatar and banner.
+- Role information.
+- Team picker.
+- YouTube notifications.
+- Twitch notifications.
+- Additional supported creator-platform feeds.
+- Audit logs.
+
+Completion requirement:
+Utilities and feed notifications must use reliable data sources and handle API failures.
+
+STEP 13 — Discord OAuth2 Authentication
+
+Implement:
+
+- Discord login.
+- OAuth2 callback.
+- User identity.
+- Session management.
+- Secure cookies.
+- CSRF protection.
+- Logout.
+- Permission verification.
+
+Completion requirement:
+Users must be able to authenticate securely using Discord.
+
+STEP 14 — Dashboard API & Automatic Server Detection
+
+Implement:
+
+- Express API.
+- Authentication middleware.
+- Guild listing.
+- Bot installation detection.
+- Manageable server filtering.
+- Guild configuration API.
+- Feature configuration API.
+- Command settings API.
+- Economy API.
+- API validation.
+- Error responses.
+
+Completion requirement:
+Authenticated users must only access servers and settings they are authorized to manage.
+
+STEP 15 — Dashboard Layout & Responsive UI
+
+Implement:
+
+- Nexus dark theme.
+- Purple/violet accents.
+- Topbar.
+- Server switcher.
+- Collapsible sidebar.
+- Nine main navigation sections.
+- Submenus.
+- Main content workspace.
+- Responsive desktop layout.
+- Responsive mobile layout.
+- Reusable cards.
+- Inputs and dropdowns.
+- Modals and drawers.
+- Tables.
+- Save/discard system.
+
+Completion requirement:
+The dashboard must be visually consistent, responsive, and fully navigable.
+
+STEP 16 — Functional Dashboard Modules & Feature Synchronization
+
+Connect every dashboard module to the actual bot features and database.
+
+Implement:
+
+- General settings.
+- Messaging configuration.
+- Embed builder.
+- Templates.
+- Custom commands.
+- Engagement.
+- Role management.
+- Moderation.
+- Security.
+- Social feeds.
+- Utilities.
+- Economy engine.
+
+Every setting must have:
+
+- A working input.
+- A description.
+- Validation.
+- A save operation.
+- Database persistence.
+- Bot-side synchronization.
+- Permission checks.
+- Appropriate error handling.
+
+Completion requirement:
+Dashboard controls must operate real Nexus functionality rather than displaying placeholder interfaces.
+
+STEP 17 — Testing & Security Auditing
+
+Perform:
+
+- Unit testing.
+- Integration testing.
+- Discord command testing.
+- API testing.
+- OAuth2 testing.
+- Database testing.
+- Permission testing.
+- Role hierarchy testing.
+- Economy transaction testing.
+- Dashboard responsiveness testing.
+- Security testing.
+- Error handling tests.
+- Performance testing.
+
+Fix discovered issues before deployment.
+
+Completion requirement:
+All critical systems must pass their relevant tests, and unresolved limitations must be documented.
+
+STEP 18 — Deployment & Production Optimization
+
+Implement:
+
+- VPS deployment.
+- Docker configuration.
+- Production environment variables.
+- Database production setup.
+- Process management.
+- Logging.
+- Monitoring.
+- Backup scheduling.
+- Error reporting.
+- Restart policies.
+- Performance optimization.
+- Deployment documentation.
+
+Completion requirement:
+Nexus must be ready for stable production deployment.
+
+---
+
+FINAL DEVELOPMENT INSTRUCTIONS
+
+1. Follow all 18 development steps in order.
+2. Work on only one development step at a time.
+3. Never skip a requested feature silently.
+4. Provide complete code for each requested file.
+5. Divide large files into smaller copyable pieces when necessary.
+6. Mention the exact file path before providing its code.
+7. Explain where each file belongs.
+8. Keep the folder structure updated.
+9. Maintain consistent naming across all files.
+10. Do not rewrite working files unnecessarily.
+11. Test each completed step before proceeding.
+12. Clearly identify incomplete functionality.
+13. Never use fake implementations as completed features.
+14. Do not move forward without completing the current step.
+15. Preserve all previously established architecture decisions.
+
+FINAL PROJECT OBJECTIVE
+
+Build NEXUS as a complete, all-in-one Discord utility bot with:
+
+- Koya-inspired dashboard experience.
+- Sapphire-inspired role connections and logging.
+- Dyno-inspired moderation, leveling, and tags.
+- Carl-bot-inspired triggers and automation.
+- Dank Memer-inspired economy and entertainment.
+- Maki-inspired engagement and economy.
+
+Use 40% established utility-bot conventions and 60% original Nexus identity and improvements.
+
+The final product must include a functional Discord bot, complete responsive web dashboard, secure OAuth2 authentication, automatic server detection, reusable global systems, complete API integration, database persistence, and production-ready architecture.
+
+Project Identity: NEXUS — One Bot. Complete Server Management.
+
+Note: If there is any file that need to replace or need to add some new codes then insted of giving that small new codes give me whole file with that new added code expect import or export codes.
+
+
+Note 2: We will Test after completing whole project okay. Don't add any test file or script we will take all test in on different file in a new different copied project file. 

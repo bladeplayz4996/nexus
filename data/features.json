@@ -1,0 +1,183 @@
+{
+  "brand": {
+    "name": "NEXUS",
+    "tagline": "One Bot. Complete Server Management.",
+    "primary": "#8b5cf6",
+    "secondary": "#4f8cff"
+  },
+  "sections": [
+    {
+      "id": "general",
+      "name": "General",
+      "items": [
+        "Main",
+        "Settings",
+        "Custom Profile",
+        "Role Connections"
+      ]
+    },
+    {
+      "id": "messaging",
+      "name": "Messaging",
+      "items": [
+        "Announcements",
+        "Message Builder",
+        "Templates",
+        "Actions",
+        "Auto Responders",
+        "Auto Threads",
+        "Sticky Messages",
+        "Ticketing",
+        "Giveaways",
+        "Forms",
+        "Server Calendar",
+        "Tags"
+      ]
+    },
+    {
+      "id": "commands",
+      "name": "Commands",
+      "items": [
+        "Custom Commands",
+        "Slash Commands"
+      ]
+    },
+    {
+      "id": "engagement",
+      "name": "Server Engagement",
+      "items": [
+        "Levels",
+        "Server Leaderboard",
+        "Stats",
+        "Temporary Voice",
+        "Statistics Channels",
+        "Starboard",
+        "Birthdays",
+        "Voice Text Linking"
+      ]
+    },
+    {
+      "id": "roles",
+      "name": "Roles",
+      "items": [
+        "Auto Roles",
+        "Reaction Roles",
+        "Temporary Roles",
+        "Persistent Roles",
+        "Tag Role",
+        "Factions"
+      ]
+    },
+    {
+      "id": "moderation",
+      "name": "Moderation",
+      "items": [
+        "Auto Nicks",
+        "Anti-Nuke & Quarantine",
+        "Smart Backups & Restore",
+        "Anti-Raid & Lockdowns",
+        "Verification System",
+        "Heat Automod & Filters",
+        "Permits, Rescue Key & Appeals",
+        "Honeypot",
+        "Moderation",
+        "Warnings",
+        "Moderation Cases",
+        "Logs",
+        "Auto Delete & Auto Purge",
+        "Slowmode"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social Feeds",
+      "items": [
+        "YouTube",
+        "Twitch"
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities",
+      "items": [
+        "LoveCalc",
+        "Fun & Media",
+        "Audit Logs"
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Economy Engine",
+      "items": [
+        "Master Settings & Currency",
+        "Earning, Risk & Cooldowns",
+        "Shop & Role Picker Builder",
+        "Member Economy & Logs"
+      ]
+    }
+  ],
+  "status": {
+    "implemented": [
+      "Discord bot core",
+      "OAuth2 dashboard authentication",
+      "server authorization and detection",
+      "PostgreSQL migrations",
+      "moderation commands and cases",
+      "XP rank and leaderboard",
+      "welcome leave boost messages",
+      "autoroles and temporary roles",
+      "ticket claim close transcript reopen workflows",
+      "timed giveaways",
+      "transactional wallet bank and shop",
+      "virtual crime hunt fish robbery slots and bet games",
+      "reaction roles",
+      "arithmetic CAPTCHA-style verification",
+      "structural backup and supported restore workflow",
+      "persistent anti-nuke audit windows and incident logs",
+      "calendar reminders and scheduled announcements",
+      "dashboard persistent last-server/page restoration",
+      "dashboard forms calendar tags and templates CRUD",
+      "dashboard backup security ticket shop and announcement operations editors",
+      "fun and media command suite",
+      "Interactive RPS, Tic-Tac-Toe, Connect Four, Trivia and Word Guess sessions"
+    ],
+    "partial": [
+      "leveling rewards and rank cards",
+      "advanced heat automod and phishing intelligence",
+      "anti-raid risk scoring and lockdown suite",
+      "backup completeness beyond Discord structural resources",
+      "giveaway eligibility restrictions and rerolls",
+      "economy consumable item activation and role-picker UI",
+      "advanced custom command editor and per-command permission overrides",
+      "advanced persistent-role and faction policies",
+      "complete social feed management and provider monitoring",
+      "complete audit-log coverage",
+      "mention autocomplete in message editors",
+      "role connections and external web verification"
+    ],
+    "planned": [
+      "rescue keys and appeals",
+      "panic modes",
+      "complete statistics and analytics suite",
+      "full Discord message/thread/webhook/integration backup (limited by Discord API)"
+    ]
+  },
+  "implementation": {
+    "implemented": [
+      "Persistent dashboard location restoration",
+      "CAPTCHA-style verification challenge flow",
+      "Structural server backup and additive restore",
+      "Persistent anti-nuke counters and incident logging",
+      "Ticket claim close transcript and reopen",
+      "Virtual-currency crime hunt fish robbery slots and bet games",
+      "Calendar reminder and scheduled announcement workers",
+      "Dashboard operations editors and queued backup actions",
+      "Persistent interactive mini-game sessions with button turn validation"
+    ],
+    "planned": [
+      "Advanced phishing intelligence and panic/rescue workflows",
+      "Full role connections and mention autocomplete",
+      "Complete analytics and all remaining master-spec submenu editors"
+    ]
+  }
+}
